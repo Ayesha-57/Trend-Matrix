@@ -1,0 +1,131 @@
+﻿/* =========================================================================
+   👑 TRENDMATRIX PREMIUM SYSTEM DEFINITIONS
+   ========================================================================= */
+:root {
+    --brand-navy: #0F172A; /* Deep Navy Space Shadow */
+    --brand-beige: #F4EFEA; /* Matte Premium Alabaster Beige */
+    --brand-coffee: #4A3E3D; /* Rich Espresso Coffee Accent */
+    --brand-black: #121212; /* Hardware Charcoal Black */
+    --surface-glass: rgba(244, 239, 234, 0.75); /* Translucent Tactile Matte Panel */
+    --shadow-3d: 0 15px 35px rgba(15, 23, 42, 0.12), 0 5px 15px rgba(74, 62, 61, 0.06);
+}
+
+body {
+    background-color: var(--brand-beige);
+    color: var(--brand-navy);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+}
+
+    /* =========================================================================
+   🌌 ACCELERATED 3D DESIGN LAYER (BACKGROUND MATRIX)
+   ========================================================================= */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        background:
+        /* Technical Isometric Logistics Grid Structure */
+        linear-gradient(rgba(74, 62, 61, 0.03) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, rgba(74, 62, 61, 0.03) 1px, transparent 1px) 0 0 / 50px 50px,
+        /* Deep Depth Coordinate Planes */
+        radial-gradient(circle at 15% 20%, rgba(15, 23, 42, 0.04) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(74, 62, 61, 0.06) 0%, transparent 50%), radial-gradient(circle at 50% 50%, #FDFBF7 0%, var(--brand-beige) 100%);
+        pointer-events: none;
+    }
+
+/* Structural Isometric Product Geometry Shapes Floating in Deep Background Space */
+.bg-spatial-node-1, .bg-spatial-node-2 {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border: 1px dashed rgba(74, 62, 61, 0.15);
+    transform: rotateX(60deg) rotateZ(45deg) translateZ(-50px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.bg-spatial-node-1 {
+    top: 10%;
+    left: -5%;
+    border-color: var(--brand-navy);
+}
+
+.bg-spatial-node-2 {
+    bottom: 5%;
+    right: -5%;
+    border-color: var(--brand-coffee);
+}
+
+/* =========================================================================
+   🕹️ TACTILE INTERACTION COMPONENT LAYER (3D-TOUCH SURFACES)
+   ========================================================================= */
+.tactile-surface {
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 2px solid rgba(74, 62, 61, 0.2);
+    box-shadow: var(--shadow-3d);
+    border-radius: 8px;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+    .tactile-surface:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 25px 50px rgba(15, 23, 42, 0.18), 0 10px 20px rgba(74, 62, 61, 0.08);
+        border-color: var(--brand-coffee);
+    }
+
+    .tactile-surface:active {
+        transform: translateY(-2px) scale(0.99);
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.1);
+    }
+
+/* =========================================================================
+   🏷️ PREMIUM ACTION BUTTON CONTROLS
+   ========================================================================= */
+.btn-premium-dark {
+    background-color: var(--brand-black);
+    color: var(--brand-beige);
+    border: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(18, 18, 18, 0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .btn-premium-dark:hover {
+        background-color: var(--brand-coffee);
+        color: #FFFFFF;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(74, 62, 61, 0.3);
+    }
+
+.btn-premium-coffee {
+    background-color: var(--brand-coffee);
+    color: #FFFFFF;
+    border: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+    .btn-premium-coffee:hover {
+        background-color: var(--brand-navy);
+        transform: translateY(-2px);
+    }
