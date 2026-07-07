@@ -1,0 +1,128 @@
+﻿@model IEnumerable<MyfirstWebApp.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Secure Transaction Gateway - TRENDMATRIX";
+    decimal orderTotalCalculated = Model?.Sum(i => i.LineTotal) ?? 0.00m;
+}
+
+<div class="container-fluid px-0 mt-4" style="max-width: 1100px; margin: 0 auto;">
+    <div class="border-bottom pb-2 mb-5" style="border-color: var(--brand-coffee) !important;">
+        <h2 class="fw-bold text-dark m-0 font-monospace text-uppercase" style="letter-spacing: 1px; font-size: 1.1rem;">SECURE_TRANSACTION_GATEWAY</h2>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-md-7">
+            <div class="card border-0 tactile-surface p-5">
+                <form asp-controller="Cart" asp-action="ProcessOrder" method="post" class="d-flex flex-column gap-3">
+                    @Html.AntiForgeryToken()
+
+                    <h4 class="fw-bold tracking-wider mb-3 text-dark text-uppercase" style="font-size: 1rem;">1. Shipping & Logistics Parameters</h4>
+                    <div>
+                        <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.65rem;">Cardholder Full Name</label>
+                        <input type="text" name="cardholderName" class="form-control text-dark bg-white border px-3 py-2" placeholder="e.g., AIN" required />
+                    </div>
+
+                    <div>
+                        <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.65rem;">Destination Shipping Routing Node Address</label>
+                        <input type="text" name="trackingAddress" class="form-control text-dark bg-white border px-3 py-2" placeholder="Ferozepur Road, Lahore" required />
+                    </div>
+
+                    <div class="border-top pt-4 mt-3">
+                        <h4 class="fw-bold tracking-wider mb-3 text-dark text-uppercase" style="font-size: 1rem;">2. System Promotion Coupon Validation Matrix</h4>
+                        <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.65rem;">Coupon Code (Try 'TREND20' for 20% Off)</label>
+                        <div class="input-group">
+                            <input type="text" id="promoCodeField" name="appliedPromoCode" class="form-control font-monospace text-dark bg-white border uppercase" placeholder="ENTER_PROMO_CODE" />
+                            <button class="btn btn-dark font-monospace" type="button" onclick="validateSystemPromoCode()" style="background-color: var(--brand-coffee); border:none; font-size:0.75rem;">VALIDATE</button>
+                        </div>
+                        <small id="promoMessageNode" class="font-monospace d-block mt-1 text-success fw-bold" style="font-size: 0.7rem;"></small>
+                    </div>
+
+                    <h4 class="fw-bold tracking-wider my-4 text-dark text-uppercase border-top pt-4" style="font-size: 1rem;">3. Financial Instrument Mask</h4>
+                    <div>
+                        <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.65rem;">Primary Account Number (PAN)</label>
+                        <input type="text" class="form-control text-dark bg-white border px-3 py-2" placeholder="0000 •••• •••• 0000" required />
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.65rem;">Expiration Threshold</label>
+                            <input type="text" class="form-control text-dark bg-white border px-3 py-2 text-center" placeholder="MM / YY" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.65rem;">CVV</label>
+                            <input type="password" class="form-control text-dark bg-white border px-3 py-2 text-center" placeholder="•••" required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-premium-dark w-100 py-3 mt-4 font-monospace">AUTHORIZE FINALIZE PAYMENT</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card border-0 tactile-surface p-4">
+                <h4 class="fw-bold font-monospace text-dark text-uppercase mb-3" style="font-size: 0.85rem;">LEDGER_REVIEW_NODE</h4>
+                
+                <div class="d-flex flex-column gap-2 overflow-auto mb-3" style="max-height: 240px;">
+                    @foreach (var item in Model)
+                    {
+                        <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border shadow-sm">
+                            <div>
+                                <span class="fw-bold small text-dark d-block text-uppercase text-truncate" style="max-width: 180px; font-size: 0.75rem;">@item.ProductName</span>
+                                <span class="text-muted font-monospace" style="font-size: 0.65rem;">QTY // @item.Quantity</span>
+                            </div>
+                            <span class="font-monospace small text-dark fw-bold">USD @item.LineTotal.ToString("N2")</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="mx-auto my-3 w-100" style="height: 1px; background-color: var(--brand-coffee);"></div>
+
+                <div class="d-flex flex-column gap-1">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-monospace text-secondary small">BASE_SUBTOTAL_VAL</span>
+                        <span id="baseTotalText" class="font-monospace text-dark small" data-base="@orderTotalCalculated">USD @orderTotalCalculated.ToString("N2")</span>
+                    </div>
+                    <div id="promoRowLayer" class="d-flex justify-content-between align-items-center text-success d-none">
+                        <span class="font-monospace small">PROMO_DISCOUNT_DECREMENT (20%)</span>
+                        <span id="discountValueText" class="font-monospace small">-USD 0.00</span>
+                    </div>
+                    <div class="mx-auto my-2 w-100" style="height: 1px; background-color: rgba(74,62,61,0.15);"></div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold font-monospace text-dark" style="font-size: 0.8rem;">TOTAL_OUTBOUND_DEBIT</span>
+                        <span id="finalDebitValueText" class="fw-bold font-monospace text-dark h5 m-0">USD @orderTotalCalculated.ToString("N2")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function validateSystemPromoCode() {
+    const promoInputField = document.getElementById('promoCodeField');
+    const msgNode = document.getElementById('promoMessageNode');
+    const promoRow = document.getElementById('promoRowLayer');
+    
+    const baseVal = parseFloat(document.getElementById('baseTotalText').getAttribute('data-base'));
+    
+    if (promoInputField.value.trim().toUpperCase() === "TREND20") {
+        const discountAmt = baseVal * 0.20;
+        const finalNetVal = baseVal - discountAmt;
+        
+        // Expose modified valuation states on screen layout parameters smoothly
+        promoRow.classList.remove('d-none');
+        document.getElementById('discountValueText').innerText = "-USD " + discountAmt.toFixed(2);
+        document.getElementById('finalDebitValueText').innerText = "USD " + finalNetVal.toFixed(2);
+        
+        msgNode.className = "font-monospace d-block mt-1 text-success fw-bold";
+        msgNode.innerText = "PROMO_CODE_VALIDATED // 20% matrix markdown applied successfully.";
+    } else {
+        promoRow.classList.add('d-none');
+        document.getElementById('finalDebitValueText').innerText = "USD " + baseVal.toFixed(2);
+        
+        msgNode.className = "font-monospace d-block mt-1 text-danger fw-bold";
+        msgNode.innerText = "PROMO_ERROR // Invalid identifier mapping token match.";
+    }
+}
+</script>

@@ -1,0 +1,210 @@
+﻿@model IEnumerable<MyfirstWebApp.Models.Product>
+
+<div class="container-fluid px-0 mb-5 text-dark position-relative overflow-hidden p-5 border-bottom" style="background-color: rgba(186, 163, 143, 0.08); min-height: 380px;">
+    <div class="row align-items-center h-100 position-relative g-4">
+        <div class="col-md-7 flex-column justify-content-center px-4">
+            <span class="font-monospace text-uppercase tracking-widest text-secondary small d-block mb-2" style="font-size: 0.75rem; letter-spacing: 2px;">GLOBAL TRANSACTION PARADIGM LAYER</span>
+            <h1 class="display-4 fw-bold text-dark text-uppercase tracking-tight m-0" style="font-size: 3.2rem; line-height: 1.1;">
+                THE ARCHITECTURE OF <br />
+                <span class="fw-light text-muted italic" style="font-style: italic;">DIGITAL RETAIL</span>
+            </h1>
+            <p class="text-muted mt-3 font-monospace mb-4" style="max-width: 550px; line-height: 1.6; font-size: 0.95rem;">
+                System synchronized matrix handling secure cryptographic local state tracking nodes, dynamic session allocations, and modular luxury interface boundaries.
+            </p>
+            <a href="#catalog" class="btn btn-premium-dark px-4 py-2 font-monospace text-uppercase shadow-sm" style="font-size: 0.8rem;">DISCOVER BLUEPRINT STOCK</a>
+        </div>
+
+        <div class="col-md-5 px-4">
+            <div class="tactile-surface p-4 shadow-sm rounded d-flex flex-column gap-3" style="border-radius: 8px;">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                    <span class="font-monospace small text-secondary">SYSTEM_LIVE_METRICS</span>
+                    <span class="badge bg-success font-monospace" style="font-size: 0.65rem;">GATEWAY_ONLINE</span>
+                </div>
+                <div class="row text-center g-2">
+                    <div class="col-6">
+                        <div class="p-3 border rounded bg-white bg-opacity-20">
+                            <h3 class="fw-bold text-dark m-0 font-monospace" style="font-size: 1.5rem;">@Model.Count()</h3>
+                            <small class="text-muted font-monospace d-block mt-1" style="font-size: 0.65rem;">ACTIVE NODES</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 border rounded bg-white bg-opacity-20">
+                            <h3 class="fw-bold text-dark m-0 font-monospace" style="font-size: 1.5rem;">SECURE</h3>
+                            <small class="text-muted font-monospace d-block mt-1" style="font-size: 0.65rem;">SSL_ENCRYPTION</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="font-monospace text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                    VERIFIED SERVER REGISTRY // PU_CAMPUS_GATE
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="catalog" class="container-fluid px-0 mt-5">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4" style="border-color: var(--brand-coffee) !important;">
+        <h3 class="fw-bold text-dark m-0 font-monospace text-uppercase" style="letter-spacing: 1px; font-size: 1.15rem;">STOCK_MANIFEST_DIRECTORY</h3>
+        <span class="font-monospace text-muted fw-bold" style="font-size: 0.85rem;">ACTIVE_NODES: @Model.Count()</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        @foreach (var product in Model)
+        {
+            var specsJson = "[\"SKU: TRM-00" + product.Id + "\", \"Warehouse Allocation Available: " + product.Stock + " units\", \"Origin Layer: Curated Sub-Node Assembly\"]";
+            var reviewsJson = "[{\"User\":\"Amna_babes\",\"Stars\":\"⭐⭐⭐⭐⭐\",\"Text\":\"Absolute design luxury! Fits perfectly within my structural matrix ensemble.\"},{\"User\":\"Maham_doll\",\"Stars\":\"⭐⭐⭐⭐⭐\",\"Text\":\"The espresso/navy tones match my lifestyle design aesthetic flawlessly!\"}]";
+
+            <div class="col">
+                <div class="card h-100 border-0 tactile-surface p-3 d-flex flex-column justify-content-between" style="border-radius: 8px;">
+                    <div>
+                        <div class="w-100 position-relative d-flex align-items-center justify-content-center overflow-hidden mb-3 shadow-sm" style="height: 240px; border-radius: 6px;">
+                            <img src="@product.ImageUrl" class="w-100 h-100" style="object-fit: cover;" alt="@product.Name" />
+                            <span class="position-absolute badge font-monospace text-uppercase" style="background-color: var(--brand-coffee); font-size: 0.6rem; left: 8px; top: 8px; padding: 5px 8px;">@product.Category</span>
+                            
+                            <span class="position-absolute badge font-monospace text-uppercase" style="background-color: @(product.Stock > 0 ? "#10b981" : "#ef4444"); font-size: 0.6rem; right: 8px; top: 8px; padding: 5px 8px;">
+                                @(product.Stock > 0 ? $"STOCK: {product.Stock}" : "OUT OF STOCK")
+                            </span>
+                        </div>
+
+                        <h4 class="text-dark fw-bold mb-1 text-uppercase text-truncate" style="font-size: 1.05rem; letter-spacing: 0.5px;">@product.Name</h4>
+                        <p class="text-muted font-monospace small mb-0" style="font-size: 0.8rem; line-height: 1.5; height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">@product.Description</p>
+                    </div>
+
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="font-monospace fw-bold text-dark" style="font-size: 1.1rem;">USD @product.Price.ToString("N2")</span>
+                            <button class="btn btn-link font-monospace text-decoration-none p-0 text-uppercase fw-bold" style="font-size: 0.75rem; color: var(--brand-accent);"
+                                    onclick="openManifestShowcase('@product.Name', '@product.ImageUrl', '@product.Price.ToString("N2")', '@product.Description', @specsJson, @reviewsJson)">
+                                [ VIEW DETAILS ]
+                            </button>
+                        </div>
+
+                        @if (product.Stock > 0)
+                        {
+                            <form asp-controller="Cart" asp-action="Add" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <button type="submit" class="btn btn-premium-dark w-100 py-2 font-monospace text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">ADD TO CART</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="container-fluid px-0 mt-5 pt-5">
+    <div class="border-bottom pb-2 mb-4" style="border-color: var(--brand-coffee) !important;">
+        <h3 class="fw-bold text-dark m-0 font-monospace text-uppercase" style="letter-spacing: 1px; font-size: 1.15rem;">SECURE_TRANSACTION_HISTORY_LEDGER</h3>
+    </div>
+    
+    @{ var history = ViewBag.OrderHistory as List<MyfirstWebApp.Models.OrderReceipt>; }
+    @if (history == null || !history.Any())
+    {
+        <div class="p-4 text-center border font-monospace text-muted bg-white bg-opacity-10" style="font-size: 0.85rem; border-radius: 6px;">
+            [ RUN_LOG_EMPTY // No finalized outbound ledger manifests compiled in this lifecycle instance yet. ]
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var receipt in history)
+            {
+                <div class="card border-0 tactile-surface p-4 font-monospace" style="font-size: 0.85rem; border-radius: 6px;">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <span class="text-secondary d-block" style="font-size: 0.7rem;">TRACKING_TICKET_ID</span>
+                            <strong class="text-dark">@receipt.OrderId</strong>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="text-secondary d-block" style="font-size: 0.7rem;">TIMESTAMP_MARK</span>
+                            <span class="text-dark">@receipt.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="text-secondary d-block" style="font-size: 0.7rem;">DELIVERY_ROUTING_NODE</span>
+                            <span class="text-dark text-truncate d-block">@receipt.CustomerName — @receipt.ShippingAddress</span>
+                        </div>
+                        <div class="col-md-2 text-md-end">
+                            <span class="text-secondary d-block" style="font-size: 0.7rem;">SETTLED_DEBIT</span>
+                            <strong class="text-success" style="font-size: 1rem;">USD @receipt.TotalPaid.ToString("N2")</strong>
+                        </div>
+                    </div>
+                    <div class="mt-2 border-top pt-2 opacity-75" style="font-size: 0.75rem;">
+                        <span class="text-secondary">MANIFEST_ITEMS // </span>
+                        <span class="text-dark">@string.Join(", ", receipt.ItemsSummary)</span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="showcaseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 tactile-surface p-4" style="border-radius: 8px;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title font-monospace text-uppercase fw-bold text-dark" id="modalTitle" style="font-size: 1.1rem;">PRODUCT_NODE_MANIFEST</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <div class="w-100 rounded shadow-sm overflow-hidden" style="height: 260px; background-color: #FFF;">
+                            <img id="modalImage" src="" class="w-100 h-100" style="object-fit: cover;" />
+                        </div>
+                        <div class="mt-3 p-3 text-center rounded border bg-white bg-opacity-25">
+                            <span class="font-monospace text-muted small d-block" style="font-size: 0.7rem;">SETTLEMENT VALUATION</span>
+                            <span id="modalPrice" class="h3 fw-bold text-dark font-monospace d-block mt-1"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-7 d-flex flex-column gap-3">
+                        <div>
+                            <h6 class="font-monospace text-secondary text-uppercase mb-1" style="font-size: 0.75rem;">// COMPLETE DESCRIPTION</h6>
+                            <p id="modalDescription" class="text-dark mb-0" style="line-height: 1.5; font-size: 0.9rem;"></p>
+                        </div>
+                        <div>
+                            <h6 class="font-monospace text-secondary text-uppercase mb-1" style="font-size: 0.75rem;">// PARAMETER METRICS</h6>
+                            <ul id="modalSpecs" class="list-unstyled font-monospace text-muted p-0 m-0 d-flex flex-column gap-1" style="font-size: 0.8rem;"></ul>
+                        </div>
+                        <div class="border-top pt-3">
+                            <h6 class="font-monospace text-dark text-uppercase mb-2" style="font-size: 0.8rem;">Client Feedback Strings ({ Reviews })</h6>
+                            <div id="modalReviews" class="d-flex flex-column gap-2 overflow-auto" style="max-height: 120px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openManifestShowcase(name, img, price, desc, specs, reviews) {
+    document.getElementById('modalTitle').innerText = name + " // SPEC_MANIFEST";
+    document.getElementById('modalImage').src = img;
+    document.getElementById('modalPrice').innerText = "USD " + price;
+    document.getElementById('modalDescription').innerText = desc;
+    
+    const specsContainer = document.getElementById('modalSpecs');
+    specsContainer.innerHTML = '';
+    specs.forEach(function(s) {
+        specsContainer.innerHTML += '<li><span style="color: var(--brand-accent);">▶</span> ' + s + '</li>';
+    });
+
+    const reviewsContainer = document.getElementById('modalReviews');
+    reviewsContainer.innerHTML = '';
+    reviews.forEach(function(r) {
+        reviewsContainer.innerHTML += 
+            '<div class="p-2 rounded bg-white bg-opacity-70 shadow-sm border border-light">' +
+                '<div class="d-flex justify-content-between align-items-center mb-1">' +
+                    '<span class="font-monospace fw-bold text-dark" style="font-size: 0.75rem;">' + r.User + '</span>' +
+                    '<span style="font-size: 0.7rem;">' + r.Stars + '</span>' +
+                '</div>' +
+                '<p class="text-muted m-0 small" style="font-size: 0.75rem; font-style: italic;">"' + r.Text + '"</p>' +
+            '</div>';
+    });
+
+    var checkoutModalInstance = new bootstrap.Modal(document.getElementById('showcaseModal'));
+    checkoutModalInstance.show();
+}
+</script>

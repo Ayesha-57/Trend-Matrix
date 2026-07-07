@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TRENDMATRIX</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <style>
+        :root {
+            --brand-coffee: #4A3E3D;
+            --brand-accent: #BAA38F;
+            --surface-bg: #F8F6F2;
+            --text-main: #1C1917;
+            --text-secondary: #57534E;
+            --card-glass: rgba(255, 255, 255, 0.75);
+        }
+
+        /* 🌓 DYNAMIC INVERSION RULES */
+        body.dark-mode-active {
+            --surface-bg: #0F172A;
+            --text-main: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --card-glass: rgba(30, 41, 59, 0.85);
+        }
+        
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-main) !important;
+            font-size: 1.05rem; /* Increased overall base size */
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* 👑 FORCE COLOR CORRECTIONS SO SMALL TEXT SHIFTS AUTOMATICALLY */
+        .text-dark { color: var(--text-main) !important; }
+        .text-muted, .text-secondary { color: var(--text-secondary) !important; }
+        
+        .tactile-surface {
+            background: var(--card-glass) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.2) !important;
+        }
+        
+        .btn-premium-dark {
+            background-color: #0F172A !important;
+            color: #FFFFFF !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+        }
+        body.dark-mode-active .btn-premium-dark {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+
+        .navbar-brand span {
+            font-size: 1.3rem !important; /* Larger text logo style */
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <nav class="navbar navbar-expand-lg px-4 py-3 shadow-sm" style="background-color: #0F172A;">
+        <div class="container-fluid px-0">
+            <a class="navbar-brand text-white d-flex align-items-center gap-2 m-0" asp-controller="Home" asp-action="Index" style="text-decoration: none;">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 8H28M16 8V26" stroke="#F4EFEA" stroke-width="2.5" stroke-linecap="square"/>
+                    <path d="M9 15L16 21L23 15" stroke="#BAA38F" stroke-width="2" stroke-linecap="square"/>
+                </svg>
+                <span class="fw-bold tracking-widest text-white" style="letter-spacing: 2px;">TRENDMATRIX</span>
+            </a>
+
+            <form class="d-flex flex-grow-1 mx-lg-5 my-2 my-lg-0" asp-controller="Home" asp-action="Index" method="get" style="max-width: 600px;">
+                <div class="input-group">
+                    <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control text-dark border-0 px-3 bg-white font-monospace" placeholder="Search curated releases, jewelry..." style="font-size: 0.9rem;" />
+                    <button class="btn btn-dark px-4 font-monospace" type="submit" style="background-color: var(--brand-accent); border: none; color:#121212; font-size: 0.9rem;">SEARCH</button>
+                </div>
+            </form>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-sm btn-link text-white text-decoration-none font-monospace py-2" data-bs-toggle="modal" data-bs-target="#authPortalModal" style="font-size: 0.75rem; letter-spacing: 1px;">
+                    SIGN IN / REGISTER
+                </button>
+                <button class="btn btn-sm btn-outline-light font-monospace py-2 px-3" onclick="executeThemeToggleLoop()" style="font-size: 0.75rem; letter-spacing: 1px;">
+                    TOGGLE THEME
+                </button>
+                <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-light font-monospace py-2 px-3" style="font-size: 0.75rem; letter-spacing: 1px;">
+                    CART VIEW
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="modal fade" id="authPortalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 450px;">
+        <div class="modal-content border-0 tactile-surface p-4" style="border-radius: 8px;">
+            
+            <div class="modal-header border-0 pb-3 p-0">
+                <ul class="nav nav-tabs w-100 border-0 d-flex gap-2" id="authTabs" role="tablist">
+                    <li class="nav-item flex-fill" role="presentation">
+                        <button class="nav-link active w-100 font-monospace text-uppercase fw-bold p-2 text-center border-0 rounded" 
+                                id="login-tab" data-bs-toggle="tab" data-bs-target="#loginPanel" type="button" role="tab" 
+                                style="font-size: 0.8rem; letter-spacing: 0.5px; background-color: rgba(148, 163, 184, 0.1); color: var(--text-main);">
+                            // RETURNING_USER
+                        </button>
+                    </li>
+                    <li class="nav-item flex-fill" role="presentation">
+                        <button class="nav-link w-100 font-monospace text-uppercase fw-bold p-2 text-center border-0 rounded" 
+                                id="register-tab" data-bs-toggle="tab" data-bs-target="#registerPanel" type="button" role="tab" 
+                                style="font-size: 0.8rem; letter-spacing: 0.5px; background-color: rgba(148, 163, 184, 0.1); color: var(--text-main);">
+                            [ CREATE_ACCOUNT ]
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="modal-body p-0 pt-3">
+                <div class="tab-content" id="authTabsContent">
+                    
+                    <div class="tab-pane fade show active" id="loginPanel" role="tabpanel" aria-labelledby="login-tab">
+                        <form onsubmit="event.preventDefault(); alert('AUTHENTICATION_SUCCESS // Session Token Bound.'); bootstrap.Modal.getInstance(document.getElementById('authPortalModal')).hide();">
+                            <div class="mb-3">
+                                <label class="font-monospace small text-secondary d-block mb-1" style="font-size: 0.7rem;">USER_EMAIL_ADDRESS</label>
+                                <input type="email" class="form-control text-dark bg-white font-monospace p-2" style="font-size: 0.85rem;" placeholder="client@trendmatrix.com" required />
+                            </div>
+                            <div class="mb-4">
+                                <label class="font-monospace small text-secondary d-block mb-1" style="font-size: 0.7rem;">SECURITY_ACCESS_PASSPHRASE</label>
+                                <input type="password" class="form-control text-dark bg-white font-monospace p-2" style="font-size: 0.85rem;" placeholder="••••••••" required />
+                            </div>
+                            <button type="submit" class="btn btn-premium-dark w-100 py-2 font-monospace text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">
+                                INITIALIZE_LOGIN
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="registerPanel" role="tabpanel" aria-labelledby="register-tab">
+                        <form onsubmit="event.preventDefault(); alert('REGISTRATION_SUCCESS // New Identity Node Registered. Welcome to TrendMatrix!'); bootstrap.Modal.getInstance(document.getElementById('authPortalModal')).hide();">
+                            <div class="mb-3">
+                                <label class="font-monospace small text-secondary d-block mb-1" style="font-size: 0.7rem;">FULL_NAME_STRING</label>
+                                <input type="text" class="form-control text-dark bg-white font-monospace p-2" style="font-size: 0.85rem;" placeholder="Miss AIN" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="font-monospace small text-secondary d-block mb-1" style="font-size: 0.7rem;">NEW_EMAIL_ALLOCATION</label>
+                                <input type="email" class="form-control text-dark bg-white font-monospace p-2" style="font-size: 0.85rem;" placeholder="newuser@example.com" required />
+                            </div>
+                            <div class="mb-4">
+                                <label class="font-monospace small text-secondary d-block mb-1" style="font-size: 0.7rem;">ASSIGN_MASTER_PASSPHRASE</label>
+                                <input type="password" class="form-control text-dark bg-white font-monospace p-2" style="font-size: 0.85rem;" placeholder="Create strong password" required />
+                            </div>
+                            <button type="submit" class="btn btn-premium-dark w-100 py-2 font-monospace text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px; background-color: var(--brand-coffee) !important; color: white !important;">
+                                REGISTER_NEW_IDENTITY
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <div class="container-fluid px-4">
+        <main role="main" class="pb-5">
+            @if (TempData["Notification"] != null)
+            {
+                <div class="alert alert-dark font-monospace rounded mt-3 shadow-sm" style="font-size: 0.85rem; background-color: #0F172A; color: #FFF; border-left: 4px solid var(--brand-accent);">
+                    @TempData["Notification"]
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        function executeThemeToggleLoop() {
+            const bodyNode = document.body;
+            bodyNode.classList.toggle('dark-mode-active');
+            localStorage.setItem('TRM_THEME_CACHE', bodyNode.classList.contains('dark-mode-active') ? 'DARK' : 'LIGHT');
+        }
+        if (localStorage.getItem('TRM_THEME_CACHE') === 'DARK') {
+            document.body.classList.add('dark-mode-active');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

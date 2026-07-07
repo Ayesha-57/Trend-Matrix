@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "System Enrollment - TRENDMATRIX";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 82vh;">
+    <div class="card tactile-surface p-5 border-0 rounded-3" style="width: 100%; max-width: 460px;">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold tracking-wider mb-2 text-dark" style="font-size: 1.5rem; letter-spacing: 1px;">SYSTEM ENROLLMENT</h3>
+            <p class="text-muted small font-monospace">INITIALIZE NEW LOGISTICS NODE CREDENTIALS</p>
+            <div class="mx-auto my-2" style="width: 40px; height: 2px; background-color: var(--brand-coffee);"></div>
+        </div>
+
+        <form asp-controller="Account" asp-action="Register" method="post" class="d-flex flex-column gap-3">
+            @Html.AntiForgeryToken()
+
+            <div>
+                <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.7rem; letter-spacing: 1px;">Legal Entity Full Name</label>
+                <input type="text" name="fullName" class="form-control text-dark bg-white border border-secondary-subtle px-3 py-2" style="border-radius: 4px; font-size: 0.85rem;" placeholder="e.g., AIN" required />
+            </div>
+
+            <div>
+                <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.7rem; letter-spacing: 1px;">Communication Target Email</label>
+                <input type="email" name="email" class="form-control text-dark bg-white border border-secondary-subtle px-3 py-2" style="border-radius: 4px; font-size: 0.85rem;" placeholder="name@domain.com" required />
+            </div>
+
+            <div>
+                <label class="form-label text-uppercase font-monospace text-secondary" style="font-size: 0.7rem; letter-spacing: 1px;">Generate Allocation Passkey</label>
+                <input type="password" name="password" class="form-control text-dark bg-white border border-secondary-subtle px-3 py-2" style="border-radius: 4px; font-size: 0.85rem;" placeholder="••••••••" required />
+            </div>
+
+            <div class="form-check my-1">
+                <input class="form-check-input border-secondary" type="checkbox" id="terms" required checked>
+                <label class="form-check-label small font-monospace text-muted" for="terms" style="font-size: 0.65rem; line-height: 1.3;">
+                    I ACKNOWLEDGE TRANSACTING ON THIS DIGITAL BLUEPRINT PLATFORM FRAMEWORK CONTEXT ENVIRONMENT.
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-premium-coffee w-100 py-3 mt-2 shadow-sm">COMMIT PIPELINE ENROLLMENT</button>
+        </form>
+
+        <div class="text-center mt-4 border-top pt-3" style="border-color: rgba(74,62,61,0.1) !important;">
+            <p class="small text-muted mb-0 font-monospace" style="font-size: 0.75rem;">
+                PROFILE PRE-EXISTING WITHIN PARADIGM? 
+                <a asp-action="Login" class="fw-bold text-decoration-none" style="color: var(--brand-navy);">ROUTE TO VERIFICATION</a>
+            </p>
+        </div>
+    </div>
+</div>
